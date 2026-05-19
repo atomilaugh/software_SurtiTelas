@@ -1,0 +1,671 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  
+  /* Paleta de colores principal - Grises y Beige */
+  --color-brand-black: #000000;
+  --color-brand-charcoal: #1A1A1A;
+  --color-brand-dark-gray: #3D3D3D;
+  --color-brand-medium-gray: #6B6B6B;
+  --color-brand-gray: #999999;
+  --color-brand-light-gray: #CCCCCC;
+  --color-brand-soft-gray: #E5E5E5;
+  --color-brand-beige-dark: #8B8173;
+  --color-brand-beige: #B5ADA1;
+  --color-brand-beige-light: #D4CFC4;
+  --color-brand-cream: #E8E3D8;
+  --color-brand-off-white: #F5F5F5;
+  --color-brand-white: #FAFAFA;
+  
+  /* Tokens de UI */
+  --background: #FAFAFA;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #3D3D3D;
+  --primary-foreground: #FAFAFA;
+  --secondary: #E8E3D8;
+  --secondary-foreground: #1A1A1A;
+  --muted: #E5E5E5;
+  --muted-foreground: #6B6B6B;
+  --accent: #D4CFC4;
+  --accent-foreground: #1A1A1A;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #F5F5F5;
+  --switch-background: #CCCCCC;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #999999;
+  
+  /* Charts */
+  --chart-1: #3D3D3D;
+  --chart-2: #6B6B6B;
+  --chart-3: #8B8173;
+  --chart-4: #B5ADA1;
+  --chart-5: #D4CFC4;
+  
+  --radius: 0.625rem;
+  
+  /* Sidebar */
+  --sidebar: #F5F5F5;
+  --sidebar-foreground: #1A1A1A;
+  --sidebar-primary: #3D3D3D;
+  --sidebar-primary-foreground: #FAFAFA;
+  --sidebar-accent: #E8E3D8;
+  --sidebar-accent-foreground: #1A1A1A;
+  --sidebar-border: #E5E5E5;
+  --sidebar-ring: #999999;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  /* Soporte para safe areas de iOS (notch/Dynamic Island) */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Optimizaciones específicas para iPhone 16 Pro Max */
+@supports (-webkit-touch-callout: none) {
+  /* iPhone específico */
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Optimizar altura de viewport para iPhone 16 Pro Max */
+  @supports (-webkit-touch-callout: none) and (min-height: 932px) {
+    /* iPhone 16 Pro Max en portrait */
+    @media only screen and (device-width: 430px) and (device-height: 932px) {
+      body {
+        min-height: -webkit-fill-available;
+      }
+      
+      /* Ajustar contenedores principales */
+      main, .main-content {
+        min-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      }
+    }
+    
+    /* iPhone 16 Pro Max en landscape */
+    @media only screen and (device-width: 430px) and (device-height: 932px) and (orientation: landscape) {
+      body {
+        min-height: -webkit-fill-available;
+      }
+    }
+  }
+  
+  /* Optimizar touch targets para iPhone */
+  @media (max-width: 430px) {
+    /* Asegurar que todos los elementos táctiles sean fáciles de tocar */
+    a, button, input, select, textarea, [role="button"] {
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Mejorar espaciado en formularios */
+    form input,
+    form select,
+    form textarea {
+      margin-bottom: 1rem;
+    }
+  }
+  
+  /* Mejorar scrolling suave en iOS */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Prevenir rebote en scroll */
+  body {
+    overscroll-behavior-y: contain;
+  }
+  
+  /* Optimizar imágenes y media para retina display del iPhone 16 Pro Max */
+  @media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) {
+    img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+  }
+}
+
+/* iPhone 16 Pro Max específico (430px de ancho viewport) */
+@media only screen and (min-device-width: 428px) and (max-device-width: 932px) and (-webkit-min-device-pixel-ratio: 3) {
+  :root {
+    --font-size: 16px;
+  }
+  
+  /* Ajustar padding para safe areas */
+  body {
+    padding-top: max(env(safe-area-inset-top), 0px);
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+    padding-left: max(env(safe-area-inset-left), 0px);
+    padding-right: max(env(safe-area-inset-right), 0px);
+  }
+}
+
+/* Estilos personalizados para tablas responsivas */
+.overflow-x-auto::-webkit-scrollbar {
+  height: 8px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Asegurar que el video se reproduzca correctamente en iOS */
+video {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* ========================================
+   ESTILOS RESPONSIVOS GLOBALES
+   ======================================== */
+
+/* Breakpoint personalizado para dispositivos muy pequeños */
+@media (min-width: 475px) {
+  .xs\:block {
+    display: block;
+  }
+  .xs\:inline {
+    display: inline;
+  }
+  .xs\:flex {
+    display: flex;
+  }
+  .xs\:flex-row {
+    flex-direction: row;
+  }
+  .xs\:justify-start {
+    justify-content: flex-start;
+  }
+  .xs\:text-right {
+    text-align: right;
+  }
+}
+
+/* Asegurar que las tablas sean scrollables en móvil */
+@layer utilities {
+  .table-responsive {
+    @apply w-full overflow-x-auto;
+  }
+  
+  .table-responsive table {
+    @apply min-w-full;
+  }
+}
+
+/* Mejorar el comportamiento de diálogos en móvil */
+@media (max-width: 640px) {
+  [role="dialog"] {
+    max-width: calc(100vw - 2rem) !important;
+  }
+}
+
+/* Optimizar cards en dispositivos pequeños */
+@media (max-width: 640px) {
+  .card-mobile-optimized {
+    @apply p-3 rounded-xl;
+  }
+}
+
+/* Asegurar que los elementos de formulario sean táctiles en móvil */
+@media (max-width: 768px) {
+  button, 
+  input[type="button"], 
+  input[type="submit"],
+  select,
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Mejorar visibilidad de texto en pantallas pequeñas */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+  
+  :root {
+    --font-size: 14px;
+  }
+}
+
+/* ========================================
+   OPTIMIZACIONES ESPECÍFICAS PARA MÓVILES
+   ======================================== */
+
+/* Mejorar padding y spacing en móvil */
+@media (max-width: 430px) {
+  /* Reducir padding de contenedores en móvil */
+  .container, .max-w-7xl {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  /* Ajustar tamaños de cards y componentes */
+  [class*="rounded-"] {
+    border-radius: 0.75rem !important;
+  }
+  
+  /* Optimizar modales en móvil */
+  [role="dialog"] {
+    margin: 0.5rem !important;
+    max-width: calc(100vw - 1rem) !important;
+    max-height: calc(100vh - 1rem) !important;
+  }
+  
+  /* Mejorar botones en móvil */
+  button {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+  }
+  
+  /* Optimizar grids en móvil */
+  [class*="grid-cols-"] {
+    gap: 0.75rem !important;
+  }
+}
+
+/* Optimizar hero sections en móvil */
+@media (max-width: 640px) {
+  [class*="hero"], [class*="Hero"] {
+    min-height: 50vh;
+  }
+  
+  /* Reducir espaciado vertical en secciones */
+  section, .section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+}
+
+/* Animaciones suaves para transiciones responsivas */
+@media (prefers-reduced-motion: no-preference) {
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+}
+
+/* Optimizar imágenes para diferentes dispositivos */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevenir zoom en inputs en iOS */
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* ========================================
+   ESTILOS PARA EXPORTACIÓN A FIGMA
+   ======================================== */
+
+/* Asegurar que todo el contenido sea visible sin scroll horizontal */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Eliminar restricciones de altura en contenedores principales para exportación */
+.figma-export-ready {
+  min-height: auto !important;
+  height: auto !important;
+}
+
+/* Asegurar que las tablas no se corten */
+table {
+  width: 100%;
+  table-layout: auto;
+}
+
+/* Prevenir cortes en elementos flex */
+.flex-1 {
+  min-height: 0;
+}
+
+/* Asegurar visibilidad completa de tarjetas y contenedores */
+.card,
+[role="dialog"],
+aside,
+section {
+  max-height: none !important;
+}
+
+/* ========================================
+   TABLAS RESPONSIVAS EN DASHBOARDS
+   ======================================== */
+
+/* Contenedor de tabla con scroll horizontal en móvil */
+.table-container {
+  @apply w-full overflow-x-auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .table-container {
+    @apply rounded-lg border;
+  }
+  
+  .table-container table {
+    @apply min-w-[600px];
+  }
+}
+
+/* Mejorar legibilidad de tablas en móvil */
+@media (max-width: 640px) {
+  table {
+    font-size: 0.875rem;
+  }
+  
+  th, td {
+    padding: 0.5rem !important;
+  }
+}
+
+/* ========================================
+   CARDS Y COMPONENTES RESPONSIVOS
+   ======================================== */
+
+/* Asegurar que los diálogos se adapten en móvil */
+@media (max-width: 640px) {
+  [data-radix-dialog-content] {
+    max-width: calc(100vw - 2rem) !important;
+    max-height: calc(100vh - 4rem) !important;
+  }
+}
+
+/* Optimizar selects y dropdowns en móvil */
+@media (max-width: 768px) {
+  [data-radix-select-viewport] {
+    max-height: 60vh !important;
+  }
+}
+
+/* Espaciado consistente en cards */
+.card-responsive {
+  @apply p-4 sm:p-5 md:p-6;
+}
+
+/* Grids responsivos automáticos */
+.grid-auto-fit {
+  @apply grid gap-4;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .grid-auto-fit {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   BOTONES Y CONTROLES TÁCTILES
+   ======================================== */
+
+/* Asegurar área táctil mínima en todos los botones */
+@media (max-width: 768px) {
+  button:not(.btn-icon-only),
+  a.button,
+  [role="button"] {
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+  }
+  
+  /* Botones de iconos específicos */
+  button.btn-icon-only,
+  [data-icon-button] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ========================================
+   ANIMACIONES Y TRANSICIONES
+   ======================================== */
+
+/* Reducir animaciones en dispositivos lentos */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   UTILIDADES RESPONSIVE EXTRAS
+   ======================================== */
+
+/* Ocultar scrollbar pero mantener funcionalidad */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Texto truncado responsivo */
+.text-truncate-responsive {
+  @apply truncate sm:whitespace-normal;
+}
+
+/* Espaciado adaptativo */
+.spacing-responsive {
+  @apply space-y-3 sm:space-y-4 md:space-y-6;
+}
+
+/* ========================================
+   ANIMACIONES DEL CARRITO
+   ======================================== */
+
+/* Animación de entrada del carrito desde la derecha */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Animación de salida */
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-slide-out {
+  animation: slide-out 0.3s ease-in;
+}
